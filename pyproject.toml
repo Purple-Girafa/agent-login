@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-login"
+version = "0.1.2"
+description = "Sign an AI agent in to one service at a time, approved by a person."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Purple Girafa" }]
+classifiers = [
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+agent-login = "agent_login.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Purple-Girafa/agent-login"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12", "hypothesis>=6.100"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_login"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
