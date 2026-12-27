@@ -7,7 +7,7 @@
 <p align="center">One service at a time. A person approves it. No keys to copy.</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-0.1.2-8a2be2" alt="version 0.1.2">
+<img src="https://img.shields.io/badge/version-0.1.3-8a2be2" alt="version 0.1.3">
 <img src="https://img.shields.io/badge/python-3.9%2B-6a0dad" alt="Python 3.9 or newer">
 <img src="https://img.shields.io/badge/license-Apache--2.0-4b0891" alt="license Apache-2.0">
 </p>
@@ -33,13 +33,13 @@ You need one of these two installers. Run **one** line in a terminal.
 With [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv tool install git+https://github.com/Purple-Girafa/agent-login@v0.1.2
+uv tool install git+https://github.com/Purple-Girafa/agent-login@v0.1.3
 ```
 
 Or with [pipx](https://pipx.pypa.io/):
 
 ```sh
-pipx install git+https://github.com/Purple-Girafa/agent-login@v0.1.2
+pipx install git+https://github.com/Purple-Girafa/agent-login@v0.1.3
 ```
 
 These commands need access to the repository. If it is private, clone it with

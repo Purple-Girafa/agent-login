@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3
+
+- Skill (`skills/agent-login/SKILL.md`): clarify what each service provides (including
+  POC/project tasks under `tools`), instruct agents to ask their human for the
+  registered agent name instead of guessing an app name, and add troubleshooting rows
+  for sign-in page and common setup errors (`No agent can use ... yet`, approved-name
+  mismatches, `command not found`, bridge agent-name mismatches, and per-tool policy
+  refusals).
+
 ## 0.1.2
 
 - The printed `claude mcp add` command names the server `company-tools` or

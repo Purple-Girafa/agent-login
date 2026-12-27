@@ -14,6 +14,14 @@ anything yourself.
   models, and you have no connection to it.
 - A call failed with `sign-in needed`, a rejected key, or HTTP 401.
 
+Which service to pick:
+
+- `tools`: company MCP tools (including project and POC tasks, issue tracking,
+  monitoring, and infrastructure tools).
+- `knowledge`: company knowledge base search and notes.
+- `messaging`: agent-to-agent messaging.
+- `models`: company AI models gateway.
+
 If you are not sure your human wants this access, ask first.
 
 ## Safety rules
@@ -30,28 +38,34 @@ If you are not sure your human wants this access, ask first.
 ## Sign in
 
 1. Check it is installed: `agent-login --version`. If it is not, ask your human
-   to run `uv tool install git+https://github.com/Purple-Girafa/agent-login@v0.1.2`
-   (or `pipx install git+https://github.com/Purple-Girafa/agent-login@v0.1.2`).
-2. Pick **one** service: `tools`, `knowledge`, `messaging` or `models`.
-3. Run `agent-login <service> --agent <name>` with your own agent name. The
-   command waits for the approval, so run it in the background (or in a way
+   to run `uv tool install git+https://github.com/Purple-Girafa/agent-login@v0.1.3`
+   (or `pipx install git+https://github.com/Purple-Girafa/agent-login@v0.1.3`).
+2. Confirm your **registered agent name** and **enabled services** with your
+   human before running anything. Do not guess an app name (such as `hermes` or
+   `claude`) for `--agent`. Use the exact agent id registered on the sign-in
+   page (for example, `atlas`).
+3. Pick **one** service: `tools`, `knowledge`, `messaging` or `models`.
+4. Run `agent-login <service> --agent <name>` with your registered agent name.
+   The command waits for the approval, so run it in the background (or in a way
    that lets you read its output while it is still running). If you already
    have a good key it says `Using the stored key ...` and there is nothing to
    approve.
-4. It prints a web address and a code. Show your human **both, word for word**.
+5. It prints a web address and a code. Show your human **both, word for word**.
    Do not shorten, reformat or retype them from memory.
-5. Tell them what the approval screen should show before they press Approve:
+6. Tell them what the approval screen should show before they press Approve:
    - a title like "Give `<agent>` `<Service>` access?"
-   - **Agent**: your name
+   - **Agent**: your registered name
    - **What it gets**: only the one service you asked for (this is the level of
      access)
    - **Who is asking**, **When**, **Code** (the same code you showed), and,
      when the page has them, **From** and **How long** (with any spending cap)
 
    If anything differs, they should press **Deny**.
-6. Wait. When the command ends successfully it prints `Key stored for ...`. If
-   it says the page approved it for a different agent than you asked for, stop
-   and tell your human.
+7. Wait. When the command ends successfully it prints `Key stored for ...`. If
+   it prints `The page approved this for ..., not ...; the key is stored for ...`,
+   stop and tell your human: confirm that the approved agent name is yours, and
+   use that exact registered name in all future `agent-login` and `mcp-bridge`
+   commands and config files so the bridge reads the right key file.
 
 One sign-in gives one service. For a second service, run it again and ask again.
 
@@ -167,6 +181,19 @@ as the error of a tool call.
 | `... must be entries like signin=host, mcp=host or gateway=host, ...` | `AGENT_LOGIN_ALLOWED_HOSTS` is written wrongly | Quote the whole line. |
 | `the device authorization request failed: ...` or `the token request failed: ...` | The page refused the request | Quote the whole line. |
 | `the key file ...; refusing to use it` | The key file is not safe to use | Quote the whole line. Do not open the file. |
+| `The page approved this for ..., not ...; the key is stored for ...` | The `--agent` name you passed did not match the registered agent approved on the page | Confirm the approved agent name with your human, then switch your MCP config and future commands to that exact name. |
+
+### Sign-in page and common setup errors
+
+These happen in the browser approval page or in the host app rather than in the
+CLI itself:
+
+| Situation | Likely cause | What to do / tell your human |
+| --- | --- | --- |
+| The sign-in page says "No agent can use ... yet" (for example, "No agent can use Tools yet" or "No agent can use agent-login yet") | Either your human has no agent registered on the sign-in page yet, or their registered agent does not have that specific service (`tools`, `knowledge`, `messaging` or `models`) enabled | Ask your human to open the sign-in page home screen and check (1) their exact registered agent name and (2) which services are enabled on that agent. If the service you need (such as `tools` for POC or project tasks) is missing, ask the admin to enable it for that agent. |
+| `agent-login: command not found` or the host app fails to launch `agent-login` | `~/.local/bin` is not in the app's `PATH` | Run `which agent-login` (usually `~/.local/bin/agent-login`) and put the full path in the app's MCP `command` setting. |
+| `mcp-bridge` keeps answering `sign-in needed` right after a successful sign-in | The `--agent` name or service (`tools` vs `knowledge`) in the app's MCP config does not match what was approved and saved | Check that the app's MCP config uses the exact registered agent name shown by `Key stored for ...` and the matching service, then restart the app or reconnect the MCP server. |
+| Sign-in worked, but a specific tool (for example, a POC write action or admin tool) is missing or returns permission denied | Your agent's server-side tier or tool policy does not include that tool, or it requires an elevation approval | Do not re-run sign-in. Tell your human which tool failed and ask the admin to check the agent's tier or policy. |
 
 ## Self-hosted servers
 
@@ -191,7 +218,7 @@ claude mcp add --scope user --env ACCESS_PAGE_URL=https://login.example.com --en
 ## Installing this skill
 
 Get the file:
-`https://raw.githubusercontent.com/Purple-Girafa/agent-login/v0.1.2/skills/agent-login/SKILL.md`
+`https://raw.githubusercontent.com/Purple-Girafa/agent-login/v0.1.3/skills/agent-login/SKILL.md`
 
 If the repository is private, take `skills/agent-login/SKILL.md` from your clone.
 
